@@ -2388,5 +2388,18 @@
    "country": "GB",
    "postcode": "M1 1AE"
   }
+ },
+ {
+  "method": "POST",
+  "path": "/quote",
+  "body": {
+   "items": [
+    {
+     "sku": "mug",
+     "qty": 1
+    }
+   ],
+   "country": "GB"
+  }
  }
 ]
