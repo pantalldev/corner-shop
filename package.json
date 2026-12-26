@@ -1,0 +1,10 @@
+{
+  "name": "corner-shop",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "node --experimental-strip-types --experimental-sqlite --no-warnings src/server.ts",
+    "test": "node --experimental-strip-types --experimental-sqlite --no-warnings --test test/*.test.ts"
+  }
+}
