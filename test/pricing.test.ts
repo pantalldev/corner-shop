@@ -12,6 +12,10 @@ test('ships free in the US from $100', () => {
   assert.equal(price({ items: [{ sku: 'chair', qty: 1 }], country: 'US' }).shipping, 0);
 });
 
+test('charges more for remote UK postcodes', () => {
+  assert.equal(price({ items: [{ sku: 'mug', qty: 1 }], country: 'GB', postcode: 'IV2 3BW' }).shipping, 3400);
+});
+
 test('rejects unknown products', () => {
   assert.throws(() => price({ items: [{ sku: 'boat', qty: 1 }], country: 'US' }), RangeError);
 });
