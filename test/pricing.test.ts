@@ -16,6 +16,12 @@ test('charges more for remote UK postcodes', () => {
   assert.equal(price({ items: [{ sku: 'mug', qty: 1 }], country: 'GB', postcode: 'IV2 3BW' }).shipping, 3400);
 });
 
+test('takes 10% off with SAVE10', () => {
+  const quote = price({ items: [{ sku: 'mug', qty: 2 }], country: 'US', code: 'SAVE10' });
+  assert.equal(quote.discount, 280);
+  assert.equal(quote.tax, 202);
+});
+
 test('rejects unknown products', () => {
   assert.throws(() => price({ items: [{ sku: 'boat', qty: 1 }], country: 'US' }), RangeError);
 });
