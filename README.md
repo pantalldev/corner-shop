@@ -12,3 +12,5 @@ Every pull request runs the unit tests, then Verbier builds `main` and the chang
 The open pull requests are AI-written examples. All of them pass their unit tests, and most hide a planted bug.
 
 `verbier.json` says how to run and compare the app. `verbier/recording.json` holds the 200 simulated requests.
+
+Prices are in cents throughout.
