@@ -16,11 +16,11 @@ export function open(path: string): DatabaseSync {
 
 export function saveOrder(db: DatabaseSync, country: string, total: number): number {
   const row = db
-    .prepare('INSERT INTO orders (country, total, created_at) VALUES (?, ?, ?)')
+    .prepare('INSERT INTO orders (country, total_cents, created_at) VALUES (?, ?, ?)')
     .run(country, total, new Date().toISOString());
   return Number(row.lastInsertRowid);
 }
 
 export function getOrder(db: DatabaseSync, id: number) {
-  return db.prepare('SELECT id, country, total, created_at AS createdAt FROM orders WHERE id = ?').get(id);
+  return db.prepare('SELECT id, country, total_cents AS total, created_at AS createdAt FROM orders WHERE id = ?').get(id);
 }
