@@ -22,6 +22,12 @@ test('takes 10% off with SAVE10', () => {
   assert.equal(quote.tax, 202);
 });
 
+test('charges tax on large orders, with and without a code', () => {
+  const desks = { items: [{ sku: 'desk', qty: 2 }], country: 'US' };
+  assert.equal(price(desks).tax, 9904);
+  assert.equal(price({ ...desks, code: 'SAVE10' }).tax, 8914);
+});
+
 test('charges standard UK shipping when the postcode is missing or blank', () => {
   for (const postcode of [undefined, '', '  ']) {
     assert.equal(price({ items: [{ sku: 'mug', qty: 1 }], country: 'GB', postcode }).shipping, 1900);

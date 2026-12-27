@@ -26,8 +26,7 @@ export function price(order: Order): Quote {
   const shipping = shippingFor(order.country, subtotal, order.postcode);
   const discount = Math.round(subtotal * (CODES[order.code ?? ''] ?? 0));
   const taxable = subtotal - discount;
-  // Large orders are invoiced separately.
-  const tax = taxable > 100000 ? 0 : Math.round(taxable * (TAX[order.country] ?? 0));
+  const tax = Math.round(taxable * (TAX[order.country] ?? 0));
   const quote: Quote = { subtotal, shipping, tax, total: taxable + shipping + tax };
   if (discount > 0) quote.discount = discount;
   return quote;
