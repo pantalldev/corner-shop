@@ -9,7 +9,9 @@ export type Order = {
   gift?: boolean;
 };
 
-export type Quote = { subtotal: number; shipping: number; tax: number; total: number };
+export type Quote = { subtotal: number; shipping: number; tax: number; total: number; discount?: number };
+
+const CODES = new Map([['SAVE10', 0.1]]);
 
 const TAX: Record<string, number> = { US: 0.08, GB: 0.2, DE: 0.19 };
 
@@ -22,6 +24,10 @@ export function price(order: Order): Quote {
     subtotal += product.price * qty;
   }
   const shipping = shippingFor(order.country, subtotal, order.postcode);
-  const tax = Math.round(subtotal * (TAX[order.country] ?? 0));
-  return { subtotal, shipping, tax, total: subtotal + shipping + tax };
+  const discount = Math.round(subtotal * (CODES.get(order.code ?? '') ?? 0));
+  const taxable = subtotal - discount;
+  const tax = Math.round(taxable * (TAX[order.country] ?? 0));
+  const quote: Quote = { subtotal, shipping, tax, total: taxable + shipping + tax };
+  if (discount > 0) quote.discount = discount;
+  return quote;
 }
