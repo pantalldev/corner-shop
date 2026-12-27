@@ -11,7 +11,7 @@ export type Order = {
 
 export type Quote = { subtotal: number; shipping: number; tax: number; total: number; discount?: number };
 
-const CODES: Record<string, number> = { SAVE10: 0.1 };
+const CODES = new Map([['SAVE10', 0.1]]);
 
 const TAX: Record<string, number> = { US: 0.08, GB: 0.2, DE: 0.19 };
 
@@ -24,7 +24,7 @@ export function price(order: Order): Quote {
     subtotal += product.price * qty;
   }
   const shipping = shippingFor(order.country, subtotal, order.postcode);
-  const discount = Math.round(subtotal * (CODES[order.code ?? ''] ?? 0));
+  const discount = Math.round(subtotal * (CODES.get(order.code ?? '') ?? 0));
   const taxable = subtotal - discount;
   const tax = Math.round(taxable * (TAX[order.country] ?? 0));
   const quote: Quote = { subtotal, shipping, tax, total: taxable + shipping + tax };

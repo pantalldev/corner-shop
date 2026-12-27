@@ -22,6 +22,11 @@ test('takes 10% off with SAVE10', () => {
   assert.equal(quote.tax, 202);
 });
 
+test('treats any code the shop never made as no discount', () => {
+  const mug = { items: [{ sku: 'mug', qty: 1 }], country: 'US' };
+  for (const code of ['constructor', 'toString', '__proto__', 'NOPE', '']) assert.deepEqual(price({ ...mug, code }), price(mug));
+});
+
 test('charges tax on large orders, with and without a code', () => {
   const desks = { items: [{ sku: 'desk', qty: 2 }], country: 'US' };
   assert.equal(price(desks).tax, 9904);
