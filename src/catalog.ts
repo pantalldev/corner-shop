@@ -7,13 +7,12 @@ const products: Product[] = [
   { sku: 'desk', name: 'Standing desk', price: 61900 },
 ];
 
+const bySku = new Map(products.map((p) => [p.sku, p]));
+
 export function all(): Product[] {
   return products;
 }
 
 export function find(sku: string): Product | undefined {
-  for (let i = 0; i < products.length; i++) {
-    if (products[i].sku === sku) return products[i];
-  }
-  return undefined;
+  return bySku.get(sku);
 }
