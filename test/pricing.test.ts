@@ -22,6 +22,12 @@ test('takes 10% off with SAVE10', () => {
   assert.equal(quote.tax, 202);
 });
 
+test('charges standard UK shipping when the postcode is missing or blank', () => {
+  for (const postcode of [undefined, '', '  ']) {
+    assert.equal(price({ items: [{ sku: 'mug', qty: 1 }], country: 'GB', postcode }).shipping, 1900);
+  }
+});
+
 test('rejects unknown products', () => {
   assert.throws(() => price({ items: [{ sku: 'boat', qty: 1 }], country: 'US' }), RangeError);
 });
