@@ -2,7 +2,7 @@
   "start": ["--experimental-strip-types", "--experimental-sqlite", "--no-warnings", "src/server.ts"],
   "tests": ["--experimental-strip-types", "--experimental-sqlite", "--no-warnings", "--test", "test/*.test.ts"],
   "env": {"DB_PATH": "{data}/shop.db"},
-  "settings": ["TAX_REGION"],
+  "settings": ["TAX_REGION", "GIFT_PARTNER_KEY"],
   "ignore": ["createdAt"],
   "money": ["subtotal", "shipping", "tax", "total", "discount"],
   "careful": ["src/pricing.ts", "src/shipping.ts", "src/db.ts", "migrations/"],

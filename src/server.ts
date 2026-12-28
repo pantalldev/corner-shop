@@ -2,6 +2,7 @@ import { createServer, type IncomingMessage } from 'node:http';
 import { all } from './catalog.ts';
 import { home } from './copy.ts';
 import { getOrder, open, saveOrder } from './db.ts';
+import { giftLabel } from './gift.ts';
 import { price, type Order } from './pricing.ts';
 
 const db = open(process.env.DB_PATH ?? ':memory:');
@@ -21,7 +22,11 @@ async function handle(req: IncomingMessage): Promise<[number, unknown]> {
   if (route === 'POST /orders') {
     const order = await body(req);
     const quote = price(order);
-    return [201, { id: saveOrder(db, order.country, quote.total), ...quote }];
+    const id = saveOrder(db, order.country, quote.total);
+    if (order.gift) {
+      return [201, { id, ...quote, giftLabel: giftLabel(id) }];
+    }
+    return [201, { id, ...quote }];
   }
   if (route.startsWith('GET /orders/')) {
     const order = getOrder(db, Number(req.url!.slice(8)));
